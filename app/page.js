@@ -22,12 +22,30 @@ import {
   User
 } from 'lucide-react'
 
-// Dynamically import PuzzleTrainer to avoid SSR issues with Chessground
+// Dynamically import components with Chessground to avoid SSR issues
 const PuzzleTrainer = dynamic(() => import('@/components/PuzzleTrainer'), {
   ssr: false,
   loading: () => (
     <div className="flex items-center justify-center p-12">
       <div className="text-[#8b949e]">Loading Puzzle Trainer...</div>
+    </div>
+  )
+})
+
+const GameReview = dynamic(() => import('@/components/GameReview'), {
+  ssr: false,
+  loading: () => (
+    <div className="flex items-center justify-center p-12">
+      <div className="text-[#8b949e]">Loading Game Review...</div>
+    </div>
+  )
+})
+
+const OpeningTrainer = dynamic(() => import('@/components/OpeningTrainer'), {
+  ssr: false,
+  loading: () => (
+    <div className="flex items-center justify-center p-12">
+      <div className="text-[#8b949e]">Loading Opening Trainer...</div>
     </div>
   )
 })
@@ -105,20 +123,10 @@ export default function App() {
         )
 
       case 'review':
-        return (
-          <div className="p-8">
-            <h2 className="text-2xl font-bold text-[#f5f0e8] mb-4 font-['Playfair_Display']">Review</h2>
-            <p className="text-[#8b949e]">// TODO: Review - Analyze past games, Stockfish evaluation</p>
-          </div>
-        )
+        return <GameReview />
 
       case 'openings':
-        return (
-          <div className="p-8">
-            <h2 className="text-2xl font-bold text-[#f5f0e8] mb-4 font-['Playfair_Display']">Openings</h2>
-            <p className="text-[#8b949e]">// TODO: Openings - Opening explorer, repertoire builder</p>
-          </div>
-        )
+        return <OpeningTrainer />
 
       case 'middlegame':
         return (
