@@ -1,12 +1,12 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import dynamic from 'next/dynamic'
 import { supabase } from '@/lib/supabase/client'
 import { useChessStore } from '@/store/useChessStore'
 import { Button } from '@/components/ui/button'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import AuthModal from '@/components/AuthModal'
-import ChessBoard from '@/components/ChessBoard'
 import {
   LayoutDashboard,
   GraduationCap,
@@ -21,6 +21,16 @@ import {
   LogOut,
   User
 } from 'lucide-react'
+
+// Dynamically import PuzzleTrainer to avoid SSR issues with Chessground
+const PuzzleTrainer = dynamic(() => import('@/components/PuzzleTrainer'), {
+  ssr: false,
+  loading: () => (
+    <div className="flex items-center justify-center p-12">
+      <div className="text-[#8b949e]">Loading Puzzle Trainer...</div>
+    </div>
+  )
+})
 
 const tabs = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -76,31 +86,7 @@ export default function App() {
   const renderTabContent = () => {
     switch (activeTab) {
       case 'puzzles':
-        return (
-          <div className="flex flex-col items-center justify-center py-8">
-            <h2 className="text-2xl font-bold text-[#f5f0e8] mb-6 font-['Playfair_Display']">Puzzle Training</h2>
-            <div className="flex gap-8 items-start">
-              <ChessBoard fen="start" />
-              <div className="bg-[#161b22] rounded-lg p-6 border border-[#30363d] min-w-[250px]">
-                <h3 className="text-[#f0c040] font-semibold mb-4">Session Stats</h3>
-                <div className="space-y-3 text-[#f5f0e8]">
-                  <div className="flex justify-between">
-                    <span className="text-[#8b949e]">Puzzle:</span>
-                    <span>{puzzleSession.puzzle || 'None'}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-[#8b949e]">Attempts:</span>
-                    <span>{puzzleSession.attempts}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-[#8b949e]">Streak:</span>
-                    <span className="text-[#f0c040] font-bold">{puzzleSession.streak}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        )
+        return <PuzzleTrainer />
 
       case 'dashboard':
         return (
