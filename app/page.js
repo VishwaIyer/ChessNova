@@ -50,6 +50,33 @@ const OpeningTrainer = dynamic(() => import('@/components/OpeningTrainer'), {
   )
 })
 
+const StudentDashboard = dynamic(() => import('@/components/StudentDashboard'), {
+  ssr: false,
+  loading: () => (
+    <div className="flex items-center justify-center p-12">
+      <div className="text-[#8b949e]">Loading Dashboard...</div>
+    </div>
+  )
+})
+
+const ClassHub = dynamic(() => import('@/components/ClassHub'), {
+  ssr: false,
+  loading: () => (
+    <div className="flex items-center justify-center p-12">
+      <div className="text-[#8b949e]">Loading Class Hub...</div>
+    </div>
+  )
+})
+
+const Tournaments = dynamic(() => import('@/components/Tournaments'), {
+  ssr: false,
+  loading: () => (
+    <div className="flex items-center justify-center p-12">
+      <div className="text-[#8b949e]">Loading Tournaments...</div>
+    </div>
+  )
+})
+
 const tabs = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { id: 'classes', label: 'Classes', icon: GraduationCap },
@@ -109,16 +136,14 @@ export default function App() {
       case 'dashboard':
         return (
           <div className="p-8">
-            <h2 className="text-2xl font-bold text-[#f5f0e8] mb-4 font-['Playfair_Display']">Dashboard</h2>
-            <p className="text-[#8b949e]">// TODO: Dashboard - User stats, progress charts, recent activity</p>
+            <StudentDashboard />
           </div>
         )
 
       case 'classes':
         return (
           <div className="p-8">
-            <h2 className="text-2xl font-bold text-[#f5f0e8] mb-4 font-['Playfair_Display']">Classes</h2>
-            <p className="text-[#8b949e]">// TODO: Classes - Video lessons, curriculum, progress tracking</p>
+            <ClassHub />
           </div>
         )
 
@@ -147,14 +172,7 @@ export default function App() {
       case 'tournaments':
         return (
           <div className="p-8">
-            <h2 className="text-2xl font-bold text-[#f5f0e8] mb-4 font-['Playfair_Display']">Tournaments</h2>
-            <p className="text-[#8b949e]">// TODO: Tournaments - Join/create tournaments, brackets, standings</p>
-            <div className="mt-4 bg-[#161b22] rounded-lg p-4 border border-[#30363d] max-w-md">
-              <h4 className="text-[#f0c040] text-sm mb-2">Current State:</h4>
-              <pre className="text-xs text-[#8b949e]">
-                {JSON.stringify(tournamentState, null, 2)}
-              </pre>
-            </div>
+            <Tournaments />
           </div>
         )
 
