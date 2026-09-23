@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Chess board container */
+.chess-board {
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* react-big-calendar in the dark theme (class calendar) */
+.rbc-dark .rbc-calendar { color: hsl(var(--foreground)); }
+.rbc-dark .rbc-off-range-bg { background: hsl(var(--muted)); }
+.rbc-dark .rbc-today { background: hsl(var(--primary) / 0.12); }
+.rbc-dark .rbc-month-view, .rbc-dark .rbc-time-view, .rbc-dark .rbc-agenda-view table,
+.rbc-dark .rbc-header, .rbc-dark .rbc-day-bg + .rbc-day-bg, .rbc-dark .rbc-month-row + .rbc-month-row { border-color: hsl(var(--border)); }
+.rbc-dark .rbc-event { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+.rbc-dark .rbc-toolbar button { color: hsl(var(--foreground)); border-color: hsl(var(--border)); }
+.rbc-dark .rbc-toolbar button.rbc-active, .rbc-dark .rbc-toolbar button:hover { background: hsl(var(--secondary)); color: hsl(var(--foreground)); }
+
+@layer base {
+  :root {
+    --background: 215 28% 5%;
+    --foreground: 40 14% 94%;
+    --card: 215 28% 8%;
+    --card-foreground: 40 14% 94%;
+    --popover: 215 28% 8%;
+    --popover-foreground: 40 14% 94%;
+    --primary: 45 86% 60%;
+    --primary-foreground: 215 28% 5%;
+    --secondary: 215 20% 16%;
+    --secondary-foreground: 40 14% 94%;
+    --muted: 215 20% 16%;
+    --muted-foreground: 215 10% 55%;
+    --accent: 45 86% 60%;
+    --accent-foreground: 215 28% 5%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 40 14% 94%;
+    --border: 215 20% 20%;
+    --input: 215 20% 20%;
+    --ring: 45 86% 60%;
+    --chart-1: 45 86% 60%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --radius: 0.5rem;
+    --sidebar-background: 215 28% 5%;
+    --sidebar-foreground: 40 14% 94%;
+    --sidebar-primary: 45 86% 60%;
+    --sidebar-primary-foreground: 215 28% 5%;
+    --sidebar-accent: 215 20% 16%;
+    --sidebar-accent-foreground: 40 14% 94%;
+    --sidebar-border: 215 20% 20%;
+    --sidebar-ring: 45 86% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d1117;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #30363d;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #484f58;
+}
